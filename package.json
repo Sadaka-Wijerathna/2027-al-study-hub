@@ -1,0 +1,10 @@
+{
+  "name": "2027-al-study-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "G.C.E. A/L Study Hub with Google Sign-In, dynamic 3-subject syllabus, timetable, and university paths",
+  "scripts": {
+    "dev": "python -m http.server 8765",
+    "start": "python -m http.server 8765"
+  }
+}

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 A/L — Study Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Top Navbar (Antigravity + Bronx style) -->
+    <header class="navbar">
+      <div class="navbar-inner">
+        <div class="brand">
+          <div class="brand-text">
+            <span class="font-display brand-name" id="brandYearTitle">2027 A/L</span>
+            <span class="font-mono-code brand-tag" id="brandSubjectTag">CM &bull; PHY &bull; ICT</span>
+          </div>
+        </div>
+
+        <nav class="nav-pills" aria-label="Primary">
+          <button class="nav-pill active" data-tab="overview">Overview</button>
+          <button class="nav-pill" data-tab="timetable">Timetable</button>
+          <button class="nav-pill" data-tab="syllabus">Syllabus</button>
+          <button class="nav-pill" data-tab="degrees">University Paths</button>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="user-menu-wrap" id="userMenuWrap" style="display:none;">
+            <button type="button" class="agy-frosted-pill user-pill-btn" id="userMenuBtn"
+              title="Account &amp; Subjects">
+              <span class="user-avatar" id="userAvatar">G</span>
+              <span class="user-name-label" id="userNameLabel">Student</span>
+            </button>
+            <div class="user-dropdown" id="userDropdown">
+              <div class="user-dropdown-head">
+                <strong id="dropUserName">Student</strong>
+                <span class="font-mono-code" id="dropUserEmail">student@gmail.com</span>
+                <span class="user-stream-badge font-mono-code" id="dropUserStream">A/L Student</span>
+              </div>
+              <button type="button" class="user-drop-item" id="editOnboardingBtn">Change 3 Subjects &amp;
+                Answers</button>
+              <button type="button" class="user-drop-item danger" id="signOutBtn">Sign Out / Switch Account</button>
+            </div>
+          </div>
+          <a href="#tab-syllabus" id="quickSyllabusBtn" class="bronx-pill-btn nav-cta">
+            <span>Track Progress</span>
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <!-- OVERVIEW TAB -->
+      <section id="tab-overview" class="tab-panel active">
+        <div id="topNoSchoolBar" class="top-status-bar"></div>
+
+        <div class="section-head">
+          <h1 class="hero-title font-display">
+            STUDY HUB<br />
+            <span class="hero-sub-ink">&amp; RECOVERY PLAN</span>
+          </h1>
+        </div>
+
+        <div class="bento-hero-grid">
+          <!-- Countdown Flip Card (#121317 / Blue) -->
+          <div class="flip-card animate-in">
+            <div class="flip-card-inner">
+              <div class="bento-card dark-card flip-face flip-front">
+                <div class="card-top-row">
+                  <span class="font-mono-code card-num inverse">01 / COUNTDOWN</span>
+                  <span class="circle-badge inverse">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="countdown-big font-display" id="countdownDays">--</div>
+                <p class="inverse-muted" id="blueCardCurrentTask">Days remaining until G.C.E. A/L Examination</p>
+                <div class="nested-dark-box">
+                  <div class="nested-stat">
+                    <span class="font-mono-code" id="blueStat1Val">~27 HRS/WK</span>
+                    <span class="inverse-muted" id="blueStat1Label">Self-Study Capacity</span>
+                  </div>
+                  <div class="nested-stat">
+                    <span class="font-mono-code" id="blueStat2Val">10:30 PM</span>
+                    <span class="inverse-muted" id="blueStat2Label">School-Night Sleep</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bento-card dark-card flip-face flip-back">
+                <div class="card-top-row">
+                  <span class="font-mono-code card-num inverse">01 / NEXT UP &amp; STATS</span>
+                  <span class="circle-badge inverse">
+                    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20V10" />
+                      <path d="M18 20V4" />
+                      <path d="M6 20v-4" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="flip-back-list" id="blueBackDetails"></div>
+                <div class="nested-dark-box">
+                  <div class="nested-stat">
+                    <span class="font-mono-code" id="blueBackMastery">0% MASTERED</span>
+                    <span class="inverse-muted" id="blueBackCounts">0 / 0 lessons</span>
+                  </div>
+                  <div class="nested-stat">
+                    <span class="font-mono-code">~27 HRS/WK</span>
+                    <span class="inverse-muted">Weekly Study Target</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Today's Schedule Bronx Bento Card (#F5F5F7 + #FAFAFA nested) -->
+          <div class="bento-card bronx-card animate-in" style="--delay: 70ms">
+            <div class="card-top-row">
+              <div>
+                <span class="font-mono-code card-num" id="todayLabel">02 / TODAY</span>
+                <h2 class="card-heading font-display" id="todayName">Today</h2>
+              </div>
+              <span class="agy-frosted-pill meta-pill font-mono-code" id="todayWakeLeave"></span>
+            </div>
+            <div id="todayDetails" class="nested-list"></div>
+          </div>
+        </div>
+
+        <!-- Subject Progress Bento (3 Columns) -->
+        <div class="section-subhead">
+          <h2 class="font-display section-title-sm">SYLLABUS PROGRESS</h2>
+          <span class="font-mono-code muted-mono" id="overallSyncTag">LIVE CHECKLIST SYNC</span>
+        </div>
+
+        <div class="bento-3-grid" id="subjectProgressGrid"></div>
+      </section>
+
+      <!-- TIMETABLE TAB -->
+      <section id="tab-timetable" class="tab-panel">
+        <div class="split-header">
+          <div>
+            <span class="font-mono-code card-num">WEEKLY ROUTINE</span>
+            <h2 class="section-display font-display">TIMETABLE</h2>
+          </div>
+          <div class="filter-bar">
+            <button class="filter-pill active" data-tt-view="full">Full Study Plan</button>
+            <button class="filter-pill" data-tt-view="classes">School &amp; Classes</button>
+            <button class="agy-frosted-pill action-pill" id="holidayModeBtn"
+              title="Toggle School Holiday for all Mon/Tue/Thu">
+              <span class="mini-check" id="holidayModeCheck"></span>
+              <span>School Holiday (All)</span>
+            </button>
+            <button class="agy-frosted-pill action-pill" id="printBtn">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect width="12" height="8" x="6" y="14" />
+              </svg>
+              <span>Print</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="timetableGrid" class="bento-2-grid"></div>
+      </section>
+
+      <!-- SYLLABUS TAB -->
+      <section id="tab-syllabus" class="tab-panel">
+        <div class="split-header">
+          <div>
+            <span class="font-mono-code card-num">DYNAMIC STUDY ENGINE</span>
+            <h2 class="section-display font-display">SYLLABUS</h2>
+            <p class="body-copy" style="margin-top:6px">Tick a lesson once you master it — your Timetable &amp; Today
+              Plan automatically advance to the next topic.</p>
+          </div>
+          <div class="filter-bar">
+            <div id="syllabusSubjectFilters" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"></div>
+            <span class="divider-dot"></span>
+            <button class="filter-pill active" data-status="all">All</button>
+            <button class="filter-pill" data-status="done">Done</button>
+            <button class="filter-pill" data-status="todo">Remaining</button>
+            <button class="agy-frosted-pill action-pill" id="resetProgressBtn" title="Reset syllabus progress">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="syllabusContainer" class="syllabus-stack"></div>
+      </section>
+
+      <!-- UNIVERSITY PATHS TAB -->
+      <section id="tab-degrees" class="tab-panel">
+        <div class="split-header">
+          <div>
+            <span class="font-mono-code card-num" id="degreesSubtitle">CM + PHYSICS + ICT</span>
+            <h2 class="section-display font-display">UNIVERSITY PATHS</h2>
+          </div>
+          <div class="filter-bar" id="degreeFilterBar">
+            <button class="filter-pill active" data-deg-filter="all">All</button>
+            <button class="filter-pill" data-deg-filter="computing">IT &amp; Computing</button>
+            <button class="filter-pill" data-deg-filter="science">Science &amp; Med/Eng</button>
+            <button class="filter-pill" data-deg-filter="commerce">Commerce &amp; Mgmt</button>
+            <button class="filter-pill" data-deg-filter="design">Tech &amp; Design</button>
+            <button class="filter-pill" data-deg-filter="arts">Arts &amp; Law</button>
+            <button class="filter-pill" data-deg-filter="alt">Non-UGC</button>
+          </div>
+        </div>
+        <div id="degreesGrid" class="bento-2-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- GOOGLE SIGN-IN GATE -->
+  <div class="modal-backdrop" id="authGate" style="display:none;">
+    <div class="bento-card bronx-card auth-card">
+      <div class="card-top-row">
+        <span class="font-mono-code card-num">WELCOME &bull; G.C.E. A/L STUDY HUB</span>
+        <span class="available-dot" title="Online"></span>
+      </div>
+      <h2 class="font-display auth-title">Sign in to build your personal A/L Hub</h2>
+      <p class="body-copy">
+        Log in with your Google account, answer a few quick questions, pick your <strong>3 A/L subjects</strong>,
+        and automatically unlock your tailored syllabus checklist, study timetable, and Sri Lankan university paths.
+      </p>
+
+      <div class="auth-google-wrap">
+        <div id="googleSignInBtn"></div>
+        <div id="googleClientNotice" class="auth-notice" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIRST-LOGIN ONBOARDING WIZARD -->
+  <div class="modal-backdrop" id="onboardingModal" style="display:none;">
+    <div class="bento-card bronx-card onboarding-card">
+      <div class="card-top-row">
+        <span class="font-mono-code card-num" id="onboardStepLabel">STEP 01 / 03 &bull; PROFILE</span>
+        <div class="step-dots" id="onboardDots">
+          <span class="step-dot active"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="onboard-step active" data-step="1">
+        <div class="ob-google-banner" id="obGoogleBanner">
+          <div class="ob-google-avatar" id="obGoogleAvatar">G</div>
+          <div class="ob-google-meta">
+            <strong id="obGoogleName">Google Account</strong>
+            <span class="font-mono-code" id="obGoogleEmail">Connected</span>
+          </div>
+        </div>
+
+        <h2 class="font-display auth-title">Set up your A/L Profile</h2>
+        <p class="body-copy">Pick your exam year and study medium to personalize your dashboard.</p>
+
+        <div class="onboard-fields">
+          <div class="field-label">
+            <span class="font-mono-code">TARGET EXAM YEAR</span>
+            <div class="choice-grid" data-q="examYear">
+              <button type="button" class="choice-pill active" data-val="2027">2027 A/L</button>
+              <button type="button" class="choice-pill" data-val="2026">2026 A/L</button>
+              <button type="button" class="choice-pill" data-val="2028">2028 A/L</button>
+            </div>
+          </div>
+
+          <div class="field-label">
+            <span class="font-mono-code">STUDY MEDIUM</span>
+            <div class="choice-grid" data-q="medium">
+              <button type="button" class="choice-pill active" data-val="Sinhala">Sinhala</button>
+              <button type="button" class="choice-pill" data-val="English">English</button>
+              <button type="button" class="choice-pill" data-val="Both">Sinhala + English</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="onboard-step" data-step="2">
+        <h2 class="font-display auth-title">Select your 3 subjects</h2>
+        <p class="body-copy">Pick a stream preset or choose any 3 subjects manually.</p>
+
+        <div class="onboard-fields">
+          <div class="field-label">
+            <span class="font-mono-code">QUICK PRESETS</span>
+            <div class="choice-grid" id="streamPresetChips"></div>
+          </div>
+
+          <div class="field-label">
+            <span class="font-mono-code" id="subjectCountBadge">SUBJECTS (0 / 3 SELECTED)</span>
+            <div class="choice-grid" id="subjectCategoryTabs" style="margin-bottom:4px;"></div>
+            <div class="choice-grid" id="subjectPickerGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="onboard-step" data-step="3">
+        <h2 class="font-display auth-title">Your study routine</h2>
+        <p class="body-copy">Quickly tune your weekly timetable and goals.</p>
+        <div class="onboard-fields">
+          <div class="field-label">
+            <span class="font-mono-code">SCHOOL ATTENDANCE</span>
+            <div class="choice-grid" data-q="schoolMode">
+              <button type="button" class="choice-pill active" data-val="full">Full-time</button>
+              <button type="button" class="choice-pill" data-val="3days">3 Days / Week</button>
+              <button type="button" class="choice-pill" data-val="private">Private / No School</button>
+            </div>
+          </div>
+
+          <div class="field-label">
+            <span class="font-mono-code">DAILY SELF-STUDY</span>
+            <div class="choice-grid" data-q="studyHours">
+              <button type="button" class="choice-pill" data-val="2-3">2–3 hrs</button>
+              <button type="button" class="choice-pill active" data-val="4-5">4–5 hrs</button>
+              <button type="button" class="choice-pill" data-val="6+">6+ hrs</button>
+            </div>
+          </div>
+
+          <div class="field-label">
+            <span class="font-mono-code">SYLLABUS STAGE</span>
+            <div class="choice-grid" data-q="stage">
+              <button type="button" class="choice-pill active" data-val="starting">Just Starting</button>
+              <button type="button" class="choice-pill" data-val="midway">Mid-way</button>
+              <button type="button" class="choice-pill" data-val="revision">Revision &amp; Papers</button>
+            </div>
+          </div>
+
+          <div class="field-label">
+            <span class="font-mono-code">MAIN GOAL</span>
+            <div class="choice-grid" data-q="goal">
+              <button type="button" class="choice-pill active" data-val="ugc">State University</button>
+              <button type="button" class="choice-pill" data-val="eng_med">Eng / Medicine</button>
+              <button type="button" class="choice-pill" data-val="computing">IT &amp; AI</button>
+              <button type="button" class="choice-pill" data-val="pass">Pass All 3</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="onboard-footer">
+        <button type="button" class="ob-back-link" id="obBackBtn" style="visibility:hidden;">← Back</button>
+        <div class="onboard-error font-mono-code" id="obErrorMsg"></div>
+        <button type="button" class="bronx-pill-btn" id="obNextBtn">
+          <span id="obNextLabel">Next Step</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
